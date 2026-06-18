@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>제어문-반복문</title>
+    <script>
+        /*
+            while(조건식) {
+                조건식이 true일 동안 실행될 코드
+            }
+                - 처음부터 false이면 한번도 실행되지 않을 수 있음
+
+            do {
+                반복 실행할 코드
+            }while(조건식)
+            - false여도 일단 실행한 후 조건을 살핌. true면 다시 코드 실행
+
+            for(초기식; 조건식; 증감식){
+                조건식이 true일 동안 반복 실행할 코드
+            }
+        */
+    </script>
+</head>
+
+<body>
+    <h1>while문</h1>
+    <script>
+        let dan = 7
+        let i = 1
+
+        while (i <= 9) {
+            console.log(`${dan} * ${i} = ${dan * 1}`)
+            i++
+        }
+    </script>
+
+    <h1>Do ~ while 문</h1>
+    <script>
+        let num = 10
+        do {
+            console.log(`현재 num: ${num}`)
+            num++
+        } while (num <= 9) // 현재 num: 10
+
+    </script>
+
+    <h1>for 문</h1>
+    <script>
+
+        /* let i =1
+         while(i<=5){
+            console.log(`현재 i의 값: ${i}`)
+            i++
+        }
+        */
+
+        for (let i = 1; i <= 5; i++) {
+            console.log(`현재 i의 값: ${i}`)
+        } // 보기에도 작성하기에도 for문이 더 적합
+        // 제약이 있고 규격이 정해져 있을 때
+    </script>
+
+    <hr>
+    <h1>중첩 for문 구구단</h1>
+    <script>
+        for (let dan = 2; dan <= 9; dan++) {
+            for (let i = 1; i <= 9; i++) {
+                console.log(`${dan} * ${i} = ${dan * i}`)
+            }
+        }
+
+    </script>
+    <hr>
+    <h1>break 문</h1>
+    <script>
+        for(let i=1; i<=10; i++){
+            if(I > 5) break
+            console.log(`i의 값: ${i}`)
+        }
+
+    </script>
+
+    <h1>continue 문</h1>
+    <script>
+        for(let i=1; i<=100; i++){
+            if(i % 3 ==0 ){
+                continue // 해당 조건은 건너띄고 다시 반복문으로 돌아감
+            }
+            console.log(`i의 값: ${i}`)
+        }
+
+    </script>
+</body>
+
+</html>
