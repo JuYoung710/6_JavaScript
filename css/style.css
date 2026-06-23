@@ -1,0 +1,109 @@
+@font-face {
+    font-family: 'GMarketSans';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansLight.woff') format('woff');
+    font-weight: 300;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'GMarketSans';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'GMarketSans';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');
+    font-weight: 700;
+    font-display: swap;
+}
+
+* { box-sizing: border-box; }
+
+/* padding을 포함 margin은 포함 X */
+
+body {
+  font-family: 'GMarketSans';
+  margin: 40px;
+}
+
+.app {
+    max-width: 520px;
+    border: 2px solid #000;
+    padding: 16px;
+}
+
+.row{
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid #000;
+}
+
+button {
+    padding: 10px 14px;
+    border: 2px solid #000;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+.meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px 0 14px;
+    font-size: 14px;
+}
+
+ul {
+    list-style: None;
+    padding: 0;
+    margin: 0;
+    border-top: 2px solid #000;
+}
+
+li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #000;
+}
+
+/* div */
+.left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    justify-content: space-between;
+    min-width: 0;
+}
+
+.todo-text {
+    overflow: hidden;   /* 글자가 넘어가면 넘어가는 부분은 가려달라는 의미 */
+    text-overflow: ellipsis; /* 가려주면 그 부분을 ...으로 표시해달라는 의미 */
+    white-space: nowrap; /* 넘어갈 일이 생기면 글자 밑으로 내리지 말고 옆으로 써라 */
+    flex: 1;
+}
+
+/* done 부모 todo-text 자식*/
+.done .todo-text{
+    text-decoration: line-through;  /*취소 선*/
+    opacity: 0.6 /* 투명도 */
+}
+
+.delete-btn {
+    white-space: nowrap;
+}
