@@ -49,7 +49,7 @@ function render() {
         li.appendChild(left)  // ul태그에 만든 것을 가져다 붙임
         todoList.appendChild(li)
     }) 
-    updaetCounts() 
+    updateCounts() 
     // 배열에 요소가 있다면 개수만큼 forEach(반복문)을 실행
 }
 
