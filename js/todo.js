@@ -8,6 +8,7 @@ const totalCount = document.getElementById("totalCount")
 // 상태를 메모리에만 저장(새로고침하면 사라짐)
 const todos = [] // 빈 배열 생성
 
+//화면 그리기
 function render() {
     todoList.innerHTML = "" // li 태그 비우기
     // [{text:"아침식사", done-false}, {text:"운동하기", done=false}, ...]
@@ -25,6 +26,7 @@ function render() {
         checkbox.addEventListener("change", () => {
             todo.done = checkbox.checked
             render()  // 화면 다시 갱신
+            // change: 내장되어 있는 이벤트
         })
 
 
@@ -60,18 +62,17 @@ function updateCounts() {
     totalCount.textContent = String(total)
 }
 
-// 함수나 메서드는 필요없는 값을 팅겨내는 코드를 먼저 작성하는 것이 좋음
+// 함수나 메서드는 필요없는 값을 팅겨내는 코드를 먼저 작성하는 것이 좋음 
 function addTodo() {
-    const text = todoInput.value.trim()
+    const text = todoInput.value.trim() // 양 끝 공백자 제거
     if(!text) return
     todos.push({ text: text, done: false })  
     // 배열이니까 push 가능
     // 자바스크립트는 키와 value가 같으면 하나만 작성가능(':text'가 생략 가능)
-    todoInput.value = ""
+    todoInput.value = ""  // 입력창 비우기
     todoInput.focus()
-    // 화면 그리기
 
-    render()
+    render() // 화면 다시 갱신
 }
 
 addbtn.addEventListener("click", addTodo)

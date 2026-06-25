@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>쿠키</title>
+    <script>
+        /*
+            쿠키(Cookie)
+            - 웹 브라우저가 사용자 정보를 작은 텍스트 데이터 형대로 저장해 두었다가, 이후 같은 웹사이트에 요청을 보낼 때마다 자동으로 서버와 함께 전송하는 저장 방식
+            // 헤더로 자동으로 전송됨
+            // 로그인 유지, 사용자 식별 등에 활용됨
+            - 저장 용량이 약 4KB로 매우 작고, 모든 요청에 포함되어 전송되기 때문에 보안과 성능 측면에서 주의가 필요함
+
+            쿠키 저장
+            document.cookie = "user_id = appole"
+            
+            만료 시간 설정하기 
+            const date = nuw Date()  // 2026-6-23 00:00:00
+            date.setDate(datd.getDate() + 7 ) // 2026-06-23. 7일 후 2026-06-30
+            document.cookie = "userid=apple; expires" + date.toUTCString() // 7일 뒤에 사라짐
+
+            쿠키 읽기
+            console.log(document.cookie)
+
+            쿠키 삭제
+            > expires 값을 과거 날짜로 설정하면 자동으로 삭제됨
+        */
+    </script>
+</head>
+<body>
+    <div id="popup" style="padding:20px; background-color: #f0f0f0; border:1px solid #ccc; width:300px">
+        <p><strong>[공지]</strong>신규 강의가 업데이트 되었습니다.</p>
+        <label><input type="checkbox" id="hideToday">오늘 하루 보지 않기</label>  <!--특정 요소를 감싸줌-->
+        <!--label은 감싸주면서 글씨를 선택하기만 해도 체크가 되도록 함-->
+        <hr>
+        <button onclick="closePopup()">닫기</button>
+    </div>
+
+    <script>
+        function setCookie(name, value, days) {
+            const d = new Date()  // 현재 날짜를 d에 저장
+            d.setTime(d.getTime() + (days * 24 * 60 * 60 * 1000))
+            const expires = "expires=" + d.toUTCString()
+            document.cookie = `${name}=${value}; ${expires};`
+        }
+
+        function closePopup() {
+            const checkbox = document.getElementById("hideToday") 
+            // checkbox의 id
+            if(checkbox.checked) {
+                setCookie("hidePopup", "true", 1)
+            }
+            document.getElementById("popup").style.display = "none" // 요소를 안보이게 사라지게 해줌
+        }
+
+        function getCookie(name) {
+            const decodedCookie = decodeURIComponent(document.cookie)
+            // 원래대로 되돌려줌
+            const cookies = decodedCookie.split("; ") // 세미콜론을 기준으로 분리 & 배열로 바뀜
+            for(let cookie of cookies) {
+                const [key, value] = cookie.split("=") 
+                // = 을 기준으로 앞에는 key값 뒤에는 value 값
+                if (key === name ) return value
+            }
+            return null
+            // 배열에서 값을 하나씩 꺼냄
+        }
+
+        window.onload = function() {
+            if(getCookie("hidePopup") === "true" ){
+                document.getElementById("popup").style.display = "none"
+            }
+        }
+    </script>
+</body>
+</html>

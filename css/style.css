@@ -59,8 +59,8 @@ button:active {
 
 .meta {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    justify-content: space-between; /* 끝에 붙이고 가운데 여백 */
+    align-items: center; /* 놓여있는 폭의 가운데 */
     margin: 10px 0 14px;
     font-size: 14px;
 }
